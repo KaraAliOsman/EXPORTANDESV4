@@ -1,0 +1,97 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Ventajas de Reciclar Cobre — Impacto Ambiental y Económico';
+const slug = 'ventajas-reciclar-cobre';
+const datePublished = '2025-07-29';
+const description = 'Beneficios ambientales y económicos de reciclar cobre en Chile. Por qué vale la pena vender tu chatarra de cobre.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1920&q=80" alt="Reciclaje de cobre" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          Reciclar cobre no solo te genera ingresos: tiene un impacto positivo en el medio ambiente y en la economía local. Chile es el mayor productor mundial de cobre, y el reciclaje complementa la minería reduciendo la presión sobre los recursos naturales. Te explicamos las ventajas de vender tu cobre usado.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Beneficios ambientales</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El cobre reciclado requiere hasta un 85% menos de energía que extraer cobre nuevo desde la mina. La fundición de chatarra genera menos emisiones de CO2 y reduce el uso de agua. Cuando vendes tu cable viejo, tuberías o componentes de cobre, evitas que ese material termine en vertederos o basurales, donde puede contaminar suelo y napas.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Beneficios económicos</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El cobre tiene un valor de mercado alto y estable. Vender chatarra de cobre te permite monetizar material que de otro modo acumularías o descartarías. Es una forma sencilla de obtener ingresos extra: desde el electricista que junta cable sobrante hasta el dueño de casa que reemplaza instalaciones antiguas. El cobre se recicla infinitamente sin perder propiedades.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Impacto en la industria</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          La industria del reciclaje de cobre en Chile emplea a miles de personas y aporta a la cadena de suministro de manufactura y construcción. El cobre reciclado se usa en cableado eléctrico, tuberías, componentes electrónicos y más. Tu aporte como vendedor forma parte de esta economía circular.
+        </p>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">Dato clave</h3>
+          <p class="mt-2 text-white/80">Cerca del 30% del cobre que se usa en el mundo proviene del reciclaje. Cada kilo que vendes contribuye a reducir la minería y a mantener el metal en circulación.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Cómo empezar</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Revisa tu casa, taller o empresa: cables viejos, tuberías de cobre, radiadores, motores eléctricos y componentes electrónicos contienen cobre reciclable. Sepáralo, clasifícalo y cotiza. En Exportandes te ofrecemos precios de mercado y retiro en la Región del Biobío.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">Vende tu cobre con Exportandes</h3>
+          <p class="mt-2 text-white/80">Cotización en 2 horas. Pago inmediato. Retiro sin costo.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

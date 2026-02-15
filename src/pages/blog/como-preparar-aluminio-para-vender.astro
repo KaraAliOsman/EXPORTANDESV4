@@ -1,0 +1,118 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Cómo Preparar Aluminio para Vender al Mejor Precio';
+const slug = 'como-preparar-aluminio-para-vender';
+const datePublished = '2025-11-15';
+const description = 'Guía práctica para limpiar, clasificar y preparar aluminio reciclable antes de venderlo. Consejos para maximizar tu cotización con Exportandes.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <!-- Hero -->
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=1920&q=80"
+        alt="Aluminio preparado para reciclaje"
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">
+        {title}
+      </h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">
+        Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}
+      </p>
+    </div>
+  </section>
+
+  <!-- Contenido -->
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          Vender aluminio reciclable puede ser una excelente forma de obtener ingresos extra, pero la clave está en cómo lo preparas. Un aluminio bien clasificado y limpio puede cotizarte hasta un 30% más que material sucio o mezclado. En esta guía te explicamos paso a paso cómo preparar tu aluminio para obtener el mejor precio en el mercado chileno.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Limpieza básica del aluminio</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Antes de llevar tu aluminio a un comprador, retira cualquier material extraño. Esto incluye tornillos, tuercas, plásticos, gomas y restos de pintura o pegamento. Usa una llave o destornillador para quitar los elementos metálicos que no sean aluminio. El plástico y la goma reducen el valor porque contaminan el material en el proceso de fundición.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Clasificación por tipo</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          No todos los aluminios valen lo mismo. Separa el perfil de aluminio limpio (extrusiones sin contaminación) del aluminio sucio o mixto. El perfil limpio cotiza significativamente más alto. Las latas de bebidas, el aluminio de ventanas viejas y los restos de cables también tienen categorías distintas. Cuanto más puro y clasificado esté, mejor será tu cotización.
+        </p>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">Consejo Exportandes</h3>
+          <p class="mt-2 text-white/80">
+            Si tienes dudas sobre la clasificación de tu material, envíanos fotos por WhatsApp. Te orientamos gratis y te damos una cotización personalizada en menos de 2 horas hábiles.
+          </p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Evita la humedad</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El aluminio mojado o con restos de tierra pesa más pero vale igual o menos. Los compradores descontarán el peso del agua. Seca el material antes de llevarlo y guárdalo en un lugar cubierto si vas a acumularlo por varios días.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Acumula cantidad</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Aunque aceptamos pequeñas cantidades, generalmente cotizamos mejor precio por volumen. Si puedes juntar más de 50 o 100 kg del mismo tipo, tendrás una cotización más competitiva. Coordinamos retiro en toda la Región del Biobío y enviamos camiones según el volumen que tengas.
+        </p>
+
+        <!-- CTA -->
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">¿Listo para vender tu aluminio?</h3>
+          <p class="mt-2 text-white/80">Cotización rápida por WhatsApp. Retiro y pago en 24-48 horas.</p>
+          <a
+            href="/vender"
+            class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]"
+          >
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

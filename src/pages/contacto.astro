@@ -1,0 +1,279 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Contacto' },
+];
+
+const contactCards = [
+  {
+    icon: 'location',
+    title: 'Dirección',
+    content: 'Av. Pedro de Valdivia 733, Concepción',
+    href: null,
+  },
+  {
+    icon: 'whatsapp',
+    title: 'WhatsApp',
+    content: '+56 9 3330 1114',
+    href: 'https://wa.me/56933301114',
+  },
+  {
+    icon: 'mail',
+    title: 'Email',
+    content: 'contacto@exportandes.cl',
+    href: 'mailto:contacto@exportandes.cl',
+  },
+  {
+    icon: 'clock',
+    title: 'Horario',
+    content: 'Lunes a Viernes, 08:00 - 18:00',
+    href: null,
+  },
+];
+---
+
+<PageLayout
+  title="Contacto — Exportandes | Concepción, Chile"
+  description="Contacta a Exportandes: Av. Pedro de Valdivia 733, Concepción. WhatsApp +56 9 3330 1114. Email contacto@exportandes.cl. Horario: Lunes a Viernes 08:00-18:00."
+  canonical="/contacto"
+>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HERO CINEMÁTICO                            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative flex min-h-[60vh] items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80"
+        alt="Oficina y contacto empresarial"
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/60 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+
+      <div class="mt-8 max-w-3xl">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-accent" data-aos="fade-up">
+          Estamos aquí
+        </p>
+        <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up" data-aos-delay="100">
+          <span class="bg-gradient-to-r from-brand to-blue-400 bg-clip-text text-transparent">Contacto</span>
+        </h1>
+        <p class="mt-4 text-lg text-white/70 sm:text-xl" data-aos="fade-up" data-aos-delay="200">
+          Escríbenos por WhatsApp para una respuesta rápida o completa el formulario.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- INFO DE CONTACTO + FORMULARIO              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <!-- Tarjetas de contacto -->
+        <div>
+          <p class="mb-6 text-sm font-semibold uppercase tracking-widest text-brand" data-aos="fade-up">
+            Información
+          </p>
+          <h2 class="mb-10 text-2xl font-extrabold sm:text-3xl" data-aos="fade-up" data-aos-delay="100">
+            Cómo encontrarnos
+          </h2>
+          <div class="space-y-4">
+            {contactCards.map((card, i) => (
+              <div class="glass-strong flex items-start gap-4 rounded-2xl p-6" data-aos="fade-up" data-aos-delay={100 + i * 50}>
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand/20">
+                  {card.icon === 'whatsapp' ? (
+                    <svg class="h-6 w-6 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                  ) : card.icon === 'location' ? (
+                    <svg class="h-6 w-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  ) : card.icon === 'mail' ? (
+                    <svg class="h-6 w-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  ) : (
+                    <svg class="h-6 w-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  )}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-semibold text-white/60">{card.title}</p>
+                  {card.href ? (
+                    <a
+                      href={card.href}
+                      class="mt-1 block text-base font-medium text-white transition-colors hover:text-brand"
+                      target={card.href.startsWith('https://wa.me') ? '_blank' : undefined}
+                      rel={card.href.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                      onclick={card.href.includes('wa.me') ? "trackEvent('phone_click', {source: 'contacto'})" : undefined}
+                    >
+                      {card.content}
+                    </a>
+                  ) : (
+                    <p class="mt-1 text-base font-medium text-white">{card.content}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Formulario + CTA WhatsApp -->
+        <div>
+          <div class="glass-strong rounded-2xl p-6 sm:p-8" data-aos="fade-up">
+            <h2 class="text-2xl font-bold sm:text-3xl">
+              Envíanos un mensaje
+            </h2>
+            <p class="mt-2 text-white/60">
+              Te responderemos lo antes posible por email o WhatsApp.
+            </p>
+
+            <form
+              id="form-contacto"
+              class="mt-8 space-y-6"
+              onSubmit="return false;"
+              aria-label="Formulario de contacto"
+            >
+              <div>
+                <label for="nombre" class="block text-sm font-medium text-white/90">
+                  Nombre
+                </label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  required
+                  placeholder="Tu nombre"
+                  class="mt-2 block w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-white/40 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+                  aria-required="true"
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-white/90">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="tu@email.com"
+                  class="mt-2 block w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-white/40 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+                  aria-required="true"
+                />
+              </div>
+              <div>
+                <label for="mensaje" class="block text-sm font-medium text-white/90">
+                  Mensaje
+                </label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  required
+                  rows="4"
+                  placeholder="¿En qué podemos ayudarte?"
+                  class="mt-2 block w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-white placeholder-white/40 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none resize-none"
+                  aria-required="true"
+                ></textarea>
+              </div>
+
+              <!-- CTA principal: WhatsApp -->
+              <a
+                href="https://wa.me/56933301114"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="trackEvent('phone_click', {source: 'contacto'})"
+                class="flex w-full items-center justify-center gap-3 rounded-2xl bg-[#25d366] px-8 py-4 text-lg font-bold text-white shadow-lg shadow-[#25d366]/30 transition-all hover:bg-[#20bd5a] hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Escribir por WhatsApp
+              </a>
+
+              <button
+                type="submit"
+                class="w-full rounded-2xl border border-white/20 bg-white/5 px-8 py-4 text-lg font-semibold text-white transition-all hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-[#0a0a0f]"
+              >
+                Enviar formulario
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MAPA (placeholder)                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1524660988542-c440de9c0fde?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="glass-strong overflow-hidden rounded-2xl" data-aos="fade-up">
+        <!-- Insert Google Maps embed here -->
+        <!--
+        <iframe
+          src="https://www.google.com/maps/embed?pb=..."
+          width="100%"
+          height="400"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación de Exportandes, Av. Pedro de Valdivia 733, Concepción"
+        ></iframe>
+        -->
+        <div class="flex min-h-[300px] items-center justify-center p-12 text-center text-white/50">
+          <div>
+            <svg class="mx-auto mb-4 h-12 w-12 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            </svg>
+            <p class="font-medium">Insert Google Maps embed here</p>
+            <p class="mt-1 text-sm">Av. Pedro de Valdivia 733, Concepción</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</PageLayout>

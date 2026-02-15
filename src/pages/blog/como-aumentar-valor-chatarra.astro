@@ -1,0 +1,102 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Cómo Aumentar el Valor de tu Chatarra';
+const slug = 'como-aumentar-valor-chatarra';
+const datePublished = '2025-10-08';
+const description = 'Consejos prácticos para maximizar el valor de tu chatarra de metales antes de venderla en Chile.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=80" alt="Chatarra de metales" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          La chatarra que acumulas en tu casa, taller o empresa puede convertirse en dinero real si sabes cómo prepararla. Pequeños esfuerzos de clasificación y limpieza pueden aumentar de forma notable lo que recibes por kilo. Te explicamos las estrategias que usan los proveedores que mejor cotizan.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">1. Clasificar por tipo de metal</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Cobre, aluminio, latón, bronce y acero tienen precios muy distintos. Mezclarlos hace que te paguen todo al precio del metal más barato. Dedica tiempo a separar cada material en contenedores o sacos distintos antes de llevar a vender.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">2. Limpiar contaminantes</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Plástico, goma, madera, pintura o tierra reducen el valor. Los compradores descontarán por contaminación o te pagarán menos por kilo. Quita todo lo que no sea metal antes de pesar. En el caso de cables, pelar el aislamiento puede aumentar significativamente el valor.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">3. Acumular volumen</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Los compradores ofrecen mejores precios por cantidades mayores porque reducen costos de logística. Si puedes acumular 50, 100 o más kilos, tendrás más poder de negociación. Coordina retiros cuando tengas un volumen interesante.
+        </p>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">Tip Exportandes</h3>
+          <p class="mt-2 text-white/80">Envía fotos de tu material clasificado por WhatsApp. Te damos una cotización detallada según cada tipo de metal y la cantidad que tengas.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">4. Secar el material</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El agua y la humedad añaden peso sin valor. Seca el material antes de llevarlo o almacénalo bajo techo. Un material seco pesa menos pero se paga al precio real del metal, sin descuentos por agua.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">5. Elegir un comprador confiable</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          No todos pagan lo mismo. Compradores con conexión directa a fundiciones y exportación suelen ofrecer precios más competitivos. Investiga, pide cotizaciones a varios y elige quien te ofrezca mejor valor y transparencia en el proceso.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">¿Quieres maximizar el valor de tu chatarra?</h3>
+          <p class="mt-2 text-white/80">Cotización en menos de 2 horas. Retiro y pago inmediato en Biobío.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

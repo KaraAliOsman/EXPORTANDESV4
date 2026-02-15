@@ -1,0 +1,294 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Cómo Funciona' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuánto tarda el proceso completo?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Entre 24 y 48 horas desde la cotización hasta el pago final. Depende de la disponibilidad de retiro y la distancia.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Necesito llevar el material?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. Nosotros retiramos el material en tu ubicación con nuestros camiones en toda la Región del Biobío.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cuál es el peso mínimo?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Desde 50 kg coordinamos el retiro sin problema. Para cantidades menores, consulta por WhatsApp.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo se determina el precio?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'El precio se basa en el mercado internacional de metales y la calidad del material. Cotizamos según fotos y descripción inicial.',
+      },
+    },
+  ],
+};
+
+const steps = [
+  {
+    step: '01',
+    title: 'Cotiza',
+    icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
+    bgImage: 'https://images.unsplash.com/photo-1611540604922-0f9900f25f7a?w=1920&q=80',
+    bgAlt: 'Smartphone con WhatsApp para cotización de chatarra',
+    description: [
+      'Envía fotos de tu material por WhatsApp al número +56 9 3330 1114. Cuanto más clara sea la imagen, mejor será nuestra cotización.',
+      'Incluye una breve descripción: tipo de material (cobre, aluminio, latón, etc.), cantidad aproximada en kg y ubicación. Opcional pero acelera el proceso.',
+      'Recibirás una respuesta en minutos — generalmente en menos de 2 horas hábiles. No hay compromiso: la cotización es gratis.',
+    ],
+  },
+  {
+    step: '02',
+    title: 'Retiro',
+    icon: 'M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0',
+    bgImage: 'https://images.unsplash.com/photo-1519003308447-ede853a040ec?w=1920&q=80',
+    bgAlt: 'Camión de carga para retiro de chatarra',
+    description: [
+      'Coordinamos el retiro según tu disponibilidad. Contamos con flota propia de camiones que operan en toda la Región del Biobío.',
+      'Te confirmamos día y ventana horaria. No necesitas mover el material: nuestros equipos llegan a tu ubicación — galpón, patio o domicilio.',
+      'Cobertura: Concepción, Talcahuano, Chillán, Los Ángeles, Coronel, San Pedro de la Paz, Hualpén y comunas aledañas.',
+    ],
+  },
+  {
+    step: '03',
+    title: 'Inspección',
+    icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
+    bgImage: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=80',
+    bgAlt: 'Planta de inspección y pesaje de metales',
+    description: [
+      'El material llega a nuestra planta en Av. Pedro de Valdivia 733, Concepción. Allí realizamos el pesaje con balanzas certificadas.',
+      'Verificamos la calidad y pureza del material. El peso final y la clasificación determinan el valor final de tu venta.',
+      'El proceso es transparente: puedes presenciar la inspección si lo deseas. No hay sorpresas ni letras chicas.',
+    ],
+  },
+  {
+    step: '04',
+    title: 'Pago',
+    icon: 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z',
+    bgImage: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=1920&q=80',
+    bgAlt: 'Pago inmediato por transferencia bancaria',
+    description: [
+      'Transferencia bancaria inmediata. Una vez aprobada la inspección, el dinero llega a tu cuenta en el mismo día.',
+      'Sin esperas, sin giros posteriores. Trabajamos con transferencias electrónicas para que tengas tu dinero al instante.',
+      'Sin letras chicas. El precio acordado en la cotización se respeta según el material recibido y la inspección final.',
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Cuánto tarda el proceso completo?',
+    a: 'Entre 24 y 48 horas desde la cotización hasta el pago final. Depende de la disponibilidad de retiro y la distancia.',
+  },
+  {
+    q: '¿Necesito llevar el material?',
+    a: 'No. Nosotros retiramos el material en tu ubicación con nuestros camiones en toda la Región del Biobío.',
+  },
+  {
+    q: '¿Cuál es el peso mínimo?',
+    a: 'Desde 50 kg coordinamos el retiro sin problema. Para cantidades menores, consulta por WhatsApp.',
+  },
+  {
+    q: '¿Cómo se determina el precio?',
+    a: 'El precio se basa en el mercado internacional de metales y la calidad del material. Cotizamos según fotos y descripción inicial.',
+  },
+];
+---
+
+<PageLayout
+  title="Cómo Funciona — Vender Chatarra con Exportandes"
+  description="Proceso simple en 4 pasos: cotiza por WhatsApp en minutos, retiro en tu ubicación en Biobío, inspección con balanzas certificadas y pago inmediato. Vende tu chatarra sin complicaciones."
+  canonical="/como-funciona"
+  schema={[faqSchema]}
+>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HERO CINEMÁTICO                            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative flex min-h-[60vh] items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1920&q=80"
+        alt="Reciclaje industrial de metales en Chile"
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/60 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+
+      <div class="mt-8 max-w-3xl">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-accent" data-aos="fade-up">
+          Proceso simple
+        </p>
+        <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up" data-aos-delay="100">
+          Cómo funciona
+          <span class="bg-gradient-to-r from-brand to-blue-400 bg-clip-text text-transparent"> vender chatarra</span>
+        </h1>
+        <p class="mt-4 text-lg text-white/70 sm:text-xl" data-aos="fade-up" data-aos-delay="200">
+          Cuatro pasos claros: cotización por WhatsApp, retiro en tu ubicación, inspección y pago inmediato.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 4 PASOS DETALLADOS (alternating layout)   -->
+  <!-- ═══════════════════════════════════════════ -->
+  {steps.map((item, i) => {
+    const isLeft = i % 2 === 0;
+    return (
+      <section class="relative overflow-hidden py-20 sm:py-28">
+        <div class="absolute inset-0">
+          <img
+            src={item.bgImage}
+            alt={item.bgAlt}
+            class="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="absolute inset-0 overlay-dark"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/40 via-[#0a0a0f]/70 to-[#0a0a0f]"></div>
+        </div>
+
+        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class={`grid items-center gap-12 lg:grid-cols-2 lg:gap-16 ${!isLeft ? 'lg:grid-flow-dense' : ''}`}>
+            <!-- Panel con paso + icono -->
+            <div
+              class={`glass-strong rounded-2xl p-8 sm:p-10 ${
+                !isLeft ? 'lg:col-start-2' : ''
+              }`}
+              data-aos="fade-up"
+            >
+              <div class="mb-6 flex items-center gap-4">
+                <span class="text-5xl font-black text-brand/40">{item.step}</span>
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand/20">
+                  <svg class="h-8 w-8 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
+                  </svg>
+                </div>
+              </div>
+              <h2 class="text-3xl font-bold sm:text-4xl">{item.title}</h2>
+            </div>
+
+            <!-- Descripción detallada -->
+            <div class={!isLeft ? 'lg:col-start-1 lg:row-start-1' : ''} data-aos="fade-up" data-aos-delay="100">
+              <ul class="space-y-4">
+                {item.description.map((paragraph, j) => (
+                  <li class="flex gap-3">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <p class="text-base leading-relaxed text-white/80 sm:text-lg">{paragraph}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FAQ                                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 text-center">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-brand" data-aos="fade-up">
+          Preguntas frecuentes
+        </p>
+        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl" data-aos="fade-up" data-aos-delay="100">
+          Dudas sobre el proceso
+        </h2>
+      </div>
+
+      <div class="mx-auto max-w-3xl space-y-4">
+        {faqs.map((item, i) => (
+          <div class="glass-strong rounded-2xl p-6 sm:p-8" data-aos="fade-up" data-aos-delay={i * 50}>
+            <h3 class="text-lg font-bold text-white sm:text-xl">{item.q}</h3>
+            <p class="mt-3 leading-relaxed text-white/70">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CTA FINAL                                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="glass-strong rounded-3xl p-8 text-center sm:p-12" data-aos="fade-up">
+        <h2 class="text-2xl font-extrabold sm:text-3xl lg:text-4xl">
+          ¿Listo para vender tu chatarra?
+        </h2>
+        <p class="mt-4 text-lg text-white/70">
+          Cotización en minutos. Retiro y pago inmediato en toda la Región del Biobío.
+        </p>
+        <a
+          href="/vender"
+          class="mt-8 inline-flex items-center gap-2 rounded-2xl bg-brand px-10 py-4 text-lg font-bold text-white shadow-2xl shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02] active:scale-[0.98]"
+          onclick="typeof trackEvent === 'function' && trackEvent('click_vender', {source: 'como_funciona_cta'})"
+        >
+          Vender ahora
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</PageLayout>

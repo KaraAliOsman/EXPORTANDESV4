@@ -1,0 +1,105 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = '¿Qué Hacer con Cables Eléctricos Viejos?';
+const slug = 'que-hacer-con-cables-electricos-viejos';
+const datePublished = '2025-05-12';
+const description = 'Cómo reciclar cables eléctricos viejos y obtener dinero por el cobre. Guía práctica para vender cable usado.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1920&q=80" alt="Cables eléctricos" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          Si tienes cables eléctricos viejos acumulados en el garage, del desarme de una instalación o de equipos que ya no usas, tienes dinero en la mano. El cobre que contienen tiene un valor real en el mercado del reciclaje. Te explicamos qué hacer para obtener el mejor precio por tu cable usado.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">¿Por qué tienen valor?</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Los cables eléctricos están hechos principalmente de cobre (o a veces aluminio) recubierto por plástico o goma aislante. El cobre es un metal valioso que se funde y reutiliza en nueva fabricación. Aunque el cable tenga décadas, el cobre interior mantiene su valor. Los compradores pagan por el metal, no por el aislamiento.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">¿Pelar o no pelar?</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El cable pelado (sin plástico) cotiza significativamente más que el cable con aislamiento, porque el comprador recibe cobre puro. Pelar cable manualmente es tedioso pero puede aumentar tu ingreso entre un 20% y 40% por kilo. Si no tienes tiempo, puedes vender el cable con forro: se clasifica como cobre mixto y también tiene buen valor.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Tipos de cable</h2>
+        <ul class="mt-4 space-y-2 text-white/80" data-aos="fade-up">
+          <li><strong class="text-white">Cable THW, NYM, instalación:</strong> cobre electrolítico de alta pureza.</li>
+          <li><strong class="text-white">Cable de extensión y electrodomésticos:</strong> generalmente cobre fino.</li>
+          <li><strong class="text-white">Cable de alta tensión o industria:</strong> secciones mayores, más cobre por metro.</li>
+          <li><strong class="text-white">Cable telefónico o red:</strong> contiene cobre en menor cantidad pero es reciclable.</li>
+        </ul>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">No los botes</h3>
+          <p class="mt-2 text-white/80">Quemar el plástico para extraer el cobre es ilegal y contaminante. Vende el cable tal cual o pelado de forma manual. Los compradores tienen procesos para separar el metal del aislamiento de forma segura.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Cómo prepararlos para vender</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Junta el cable en rollos o atado para que sea fácil de transportar y pesar. Si pelaste parte del cable, sepáralo del que tiene forro: son categorías diferentes con precios distintos. Evita mezclar cable con otros metales. Cuanto más ordenado llegue tu material, mejor será la cotización.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Dónde vender</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Exportandes compra cable eléctrico nuevo y usado, pelado o con aislamiento. Envía fotos por WhatsApp para una cotización preliminar. Si tienes volumen, coordinamos retiro en la Región del Biobío. Pago en 24-48 horas después de la recepción y pesaje.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">¿Tienes cables para vender?</h3>
+          <p class="mt-2 text-white/80">Cotización en 2 horas. Compramos todo tipo de cable eléctrico.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

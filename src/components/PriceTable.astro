@@ -1,0 +1,62 @@
+---
+import prices from '../../data/prices.json';
+
+interface Props {
+  filterSlug?: string;
+  compact?: boolean;
+}
+
+const { filterSlug, compact = false } = Astro.props;
+const displayPrices = filterSlug ? prices.filter(p => p.slug === filterSlug) : prices;
+---
+
+<div class="glass-strong rounded-2xl p-6 sm:p-8" data-aos="fade-up">
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <h3 class="text-xl font-bold sm:text-2xl">Precios Referencia</h3>
+      <p class="mt-1 text-sm text-white/50">Actualizados periódicamente</p>
+    </div>
+    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/20">
+      <svg class="h-5 w-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    {displayPrices.map((item) => {
+      const waMsg = encodeURIComponent(`Hola Exportandes, quiero vender ${item.name}.`);
+      return (
+        <div class="group flex items-center justify-between rounded-xl bg-white/5 p-4 transition-all hover:bg-white/10">
+          <div class="flex-1">
+            <p class="font-medium text-white/90">{item.name}</p>
+            <p class="text-xs text-white/40">{item.unit}</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-right">
+              <p class="text-2xl font-bold tabular-nums text-brand">${item.price.toLocaleString('es-CL')}</p>
+              <p class="text-xs text-white/40">por kg</p>
+            </div>
+            {!compact && (
+              <a
+                href={`https://wa.me/56933301114?text=${waMsg}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg bg-brand/20 px-4 py-2 text-sm font-semibold text-brand transition-all hover:bg-brand hover:text-white"
+                onclick="trackEvent('click_vender', {source: 'price_table', material: '" + item.id + "'})"
+              >
+                VENDER
+              </a>
+            )}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <script is:inline>
+    if (typeof trackEvent === 'function') {
+      trackEvent('price_table_view', {});
+    }
+  </script>
+</div>

@@ -1,0 +1,113 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Zonas de Cobertura' },
+];
+
+const zones = [
+  { name: 'Concepción', slug: 'vender-chatarra-concepcion', desc: 'Capital regional e industrial. Construcción, demolición y proyectos.', href: '/zonas/vender-chatarra-concepcion' },
+  { name: 'Talcahuano', slug: 'vender-chatarra-talcahuano', desc: 'Zona portuaria y naval. Chatarra de astilleros y puerto.', href: '/zonas/vender-chatarra-talcahuano' },
+  { name: 'Chillán', slug: 'vender-chatarra-chillan', desc: 'Agroindustria. Maquinaria agrícola y equipos del campo.', href: '/zonas/vender-chatarra-chillan' },
+  { name: 'Los Ángeles', slug: 'vender-chatarra-los-angeles', desc: 'Forestal y maderero. Chatarra de equipos forestales.', href: '/zonas/vender-chatarra-los-angeles' },
+  { name: 'Coronel', slug: 'vender-chatarra-coronel', desc: 'Minería e industria pesada. Chatarra de gran volumen.', href: '/zonas/vender-chatarra-coronel' },
+  { name: 'San Pedro de la Paz', slug: 'vender-chatarra-san-pedro-de-la-paz', desc: 'Zona residencial. Renovaciones del hogar y residuos domésticos.', href: '/zonas/vender-chatarra-san-pedro-de-la-paz' },
+];
+---
+
+<PageLayout
+  title="Zonas de Cobertura — Compra de Chatarra en Biobío | Exportandes"
+  description="Compra de chatarra en Concepción, Talcahuano, Chillán, Los Ángeles, Coronel, San Pedro de la Paz y toda la Región del Biobío. Retiro a domicilio. Cotización por WhatsApp. Exportandes."
+  canonical="/zonas"
+>
+
+  <!-- Hero cinemático con vista aérea / ciudad -->
+  <section class="relative flex min-h-[70vh] items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&q=80"
+        alt="Vista aérea de la Región del Biobío"
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+
+      <div class="mt-8 max-w-2xl">
+        <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">
+          Zonas de <span class="text-brand">Cobertura</span>
+        </h1>
+        <p class="mt-4 text-lg text-white/70 sm:text-xl" data-aos="fade-up" data-aos-delay="100">
+          Compra de chatarra en toda la Región del Biobío y Chile. Retiro a domicilio con cotización rápida por WhatsApp.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mapa placeholder + contenido -->
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Insert interactive map centered on Biobío here -->
+      <div class="glass-strong mb-16 rounded-2xl p-8 sm:p-12 min-h-[280px] flex items-center justify-center" data-aos="fade-up" aria-label="Mapa de zonas de cobertura">
+        <span class="text-white/40 text-sm">Mapa de cobertura Biobío</span>
+      </div>
+
+      <!-- Texto explicativo cobertura -->
+      <div class="mb-16 max-w-3xl" data-aos="fade-up">
+        <h2 class="text-2xl font-bold sm:text-3xl">
+          Cobertura en Biobío y todo Chile
+        </h2>
+        <p class="mt-4 leading-relaxed text-white/80">
+          Exportandes opera desde Concepción atendiendo a toda la <span class="text-brand font-medium">Región del Biobío</span> y el resto de Chile. Realizamos retiros de chatarra en zonas urbanas e industriales: desde la capital regional hasta comunas costeras como Coronel y Talcahuano, pasando por Chillán, Los Ángeles y San Pedro de la Paz. Cotizamos en ≤2 horas hábiles y coordinamos el retiro según tu ubicación.
+        </p>
+      </div>
+
+      <!-- Grid de 6 tarjetas de zonas -->
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {zones.map((zone, i) => (
+          <a
+            href={zone.href}
+            class="group glass-strong flex flex-col rounded-2xl p-6 transition-all hover:bg-white/15 hover:shadow-xl"
+            data-aos="fade-up"
+            data-aos-delay={i * 50}
+          >
+            <h3 class="text-xl font-bold text-white group-hover:text-brand transition-colors">
+              {zone.name}
+            </h3>
+            <p class="mt-2 text-sm text-white/60 flex-grow">
+              {zone.desc}
+            </p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+              Ver zona
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</PageLayout>

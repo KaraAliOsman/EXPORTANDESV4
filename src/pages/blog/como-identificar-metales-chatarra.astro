@@ -1,0 +1,102 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Cómo Identificar Metales en tu Chatarra';
+const slug = 'como-identificar-metales-chatarra';
+const datePublished = '2025-06-18';
+const description = 'Aprende a distinguir cobre, aluminio, latón, bronce y acero en tu chatarra. Guía práctica para clasificar metales.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=80" alt="Chatarra de metales" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          Identificar los metales en tu chatarra es el primer paso para obtener el mejor precio. Mezclar cobre con aluminio o acero hace que te paguen todo al valor del metal más barato. Con estos consejos prácticos aprenderás a distinguir los metales más comunes.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Cobre</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El cobre puro tiene un color rojizo característico. Es maleable y no atrae imanes. Lo encontrarás en cable eléctrico (pelado o con aislamiento), tuberías, radiadores y componentes electrónicos. Cuando se oxida puede verse verde (cardén). El cobre suele cotizar entre los metales no ferrosos de mayor valor.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Aluminio</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El aluminio es plateado, ligero y también no magnético. Es más suave que el cobre. Común en ventanas, marcos, latas, perfiles y cable eléctrico de algunas instalaciones antiguas. El aluminio oxidado se ve mate y grisáceo. Es más liviano que el cobre: si dudas, compara el peso de dos piezas del mismo tamaño.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Latón y bronce</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El latón es amarillo dorado (aleación de cobre y zinc), común en grifería, cerraduras y conexiones. El bronce es más rojizo o marrón (cobre con estaño), típico en campanas, hélices y piezas de maquinaria. Ninguno es magnético. Si tienes dudas entre latón y cobre, el latón suele ser más amarillo y duro.
+        </p>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">Prueba del imán</h3>
+          <p class="mt-2 text-white/80">Cobre, aluminio, latón y bronce no son magnéticos. Si un imán se pega, es acero o hierro (metales ferrosos con menor valor). Usa un imán de nevera para una revisión rápida.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Acero e hierro</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Son magnéticos, grises o plateados, y más pesados que el aluminio. El acero inoxidable puede verse brillante y no se oxida fácilmente, pero sí es magnético en la mayoría de los grados. Sepáralos de los metales no ferrosos para no contaminar el lote.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">¿Aún tienes dudas?</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Envíanos fotos de tu material por WhatsApp. Te ayudamos a identificar los metales y te damos una cotización desglosada por tipo. Sin compromiso.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">Vende tu chatarra clasificada</h3>
+          <p class="mt-2 text-white/80">Compramos cobre, aluminio, latón, bronce y acero. Cotización en 2 horas.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

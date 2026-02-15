@@ -1,0 +1,110 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Guía para Vender Chatarra por Primera Vez';
+const slug = 'guia-vender-chatarra-primera-vez';
+const datePublished = '2025-03-10';
+const description = 'Todo lo que necesitas saber si es tu primera vez vendiendo chatarra en Chile. Pasos, consejos y qué esperar.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=80" alt="Vender chatarra" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          Vender chatarra por primera vez puede generar dudas: qué material tiene valor, cómo prepararlo, a quién acudir y qué esperar del proceso. Esta guía te explica paso a paso todo lo necesario para vender tus metales en Chile con confianza y obtener un buen precio.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Paso 1: Identifica qué tienes</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Los metales más valorados en reciclaje son cobre, aluminio, latón y bronce. El acero y hierro también se compran pero a menor precio. Revisa tu casa, taller o negocio: cable eléctrico viejo, tuberías de cobre, ventanas de aluminio, ollas viejas, radiadores, motores y componentes electrónicos suelen contener metales reciclables.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Paso 2: Clasifica y separa</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          No mezcles todo en un mismo saco. Cobre, aluminio y latón tienen precios muy diferentes. Si los mezclas, te pagarán al precio del más barato. Usa contenedores, cajas o sacos distintos para cada tipo. Un imán te ayuda: si se pega, es acero o hierro; si no, probablemente sea cobre, aluminio o latón.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Paso 3: Limpia lo que puedas</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Retira plásticos, gomas, tornillos de acero y tierra. El material más limpio cotiza mejor. Si tienes cable, pelarlo puede aumentar el valor. Si no tienes tiempo, igual puedes vender el material con aislamiento; se clasificará como mixto y tendrá su precio.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Paso 4: Cotiza antes de llevar</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Envía fotos de tu material por WhatsApp a varios compradores. Así obtienes cotizaciones preliminares y evitas viajes innecesarios. El precio final se define al pesar el material en el lugar, pero una cotización previa te da una idea del rango esperado.
+        </p>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">¿Hay mínimo de compra?</h3>
+          <p class="mt-2 text-white/80">Depende del comprador. En Exportandes aceptamos desde pequeños lotes y coordinamos retiro cuando el volumen lo justifica. Para cantidades menores puedes llevar el material tú mismo a nuestro punto de recepción.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Paso 5: El día de la venta</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El comprador pesará tu material, clasificará por tipo y te dará el precio por kilo. Revisa que la báscula esté a la vista y que la clasificación sea transparente. El pago puede ser en efectivo o transferencia según el monto y la política del comprador. En Exportandes pagamos en 24-48 horas tras la recepción.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Consejos finales</h2>
+        <ul class="mt-4 space-y-2 text-white/80" data-aos="fade-up">
+          <li>Acumula volumen cuando sea posible: suele cotizarse mejor.</li>
+          <li>Guarda el material seco; la humedad resta valor.</li>
+          <li>Elige un comprador formal con reputación y precios de mercado.</li>
+          <li>No tengas miedo de preguntar: un buen comprador explica el proceso.</li>
+        </ul>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">Primera venta con Exportandes</h3>
+          <p class="mt-2 text-white/80">Te guiamos en todo el proceso. Cotización en 2 horas. Sin compromiso.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

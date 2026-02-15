@@ -1,0 +1,195 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import PriceTable from '@/components/PriceTable.astro';
+import prices from '../../../data/prices.json';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Tarifas', href: '/tarifas' },
+  { label: 'Perfil de Aluminio' },
+];
+
+const materialPrices = prices.filter(p => p.slug === 'perfil-aluminio');
+const minPrice = materialPrices.length ? Math.min(...materialPrices.map(p => p.price)) : 1500;
+const sucioPrices = materialPrices.filter(p => p.name.includes('sucio'));
+const precioSucio = sucioPrices.length ? Math.min(...sucioPrices.map(p => p.price)) : 1500;
+
+const aceptamos = [
+  'Perfiles de ventana',
+  'Perfiles de puertas',
+  'Marcos de aluminio',
+  'Perfiles industriales',
+  'Cortinas de aluminio',
+];
+
+const tips = [
+  'Separar por color (natural vs anodizado) mejora el precio',
+  'Limpiar restos de goma, vidrio o silicona',
+  'No mezclar con otros metales (cobre, acero)',
+  'El aluminio limpio cotiza más que el sucio',
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuánto pagan por el kilo de perfil de aluminio?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Perfil limpio desde $${minPrice.toLocaleString('es-CL')} CLP/kg, perfil sucio desde $${precioSucio.toLocaleString('es-CL')} CLP/kg. Cotización exacta por WhatsApp según cantidad y estado.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué perfiles de aluminio compran?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Aceptamos perfiles de ventana, puertas, marcos, cortinas y perfiles industriales. Cuanto más limpio y separado, mejor precio.',
+      },
+    },
+  ],
+};
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Perfil de Aluminio',
+  description: 'Compra de perfil de aluminio usado: ventanas, puertas, marcos. Precios desde $1.500 CLP/kg. Retiro en Biobío.',
+  brand: { '@type': 'Brand', name: 'Exportandes' },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'CLP',
+    price: minPrice,
+    priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    availability: 'https://schema.org/InStock',
+    url: 'https://exportandes.cl/materiales/perfil-aluminio',
+  },
+};
+---
+
+<PageLayout
+  title="Precio Perfil de Aluminio — Desde $1.500/kg | Exportandes"
+  description="Compra de perfil de aluminio: ventanas, puertas, marcos. Precios desde $1.500 CLP/kg. Retiro Concepción y Biobío. WhatsApp +56 9 3330 1114."
+  canonical="/materiales/perfil-aluminio"
+  schema={[faqSchema, productSchema]}
+>
+
+  <!-- Hero -->
+  <section class="relative flex min-h-[60vh] items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1920&q=80"
+        alt="Perfiles de aluminio para reciclaje"
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+
+      <div class="mt-8 max-w-2xl">
+        <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">
+          Perfil de <span class="text-brand">Aluminio</span>
+        </h1>
+        <p class="mt-4 text-lg text-white/70 sm:text-xl" data-aos="fade-up" data-aos-delay="100">
+          Desde ${minPrice.toLocaleString('es-CL')} CLP/kg según estado y pureza.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido + Tabla -->
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-3">
+        <div class="lg:col-span-2 space-y-10">
+          <div class="glass-strong rounded-2xl p-6 sm:p-8" data-aos="fade-up">
+            <h2 class="text-2xl font-bold sm:text-3xl">Qué aceptamos</h2>
+            <ul class="mt-4 space-y-2">
+              {aceptamos.map((item, i) => (
+                <li class="flex items-center gap-3 text-white/80" data-aos="fade-up" data-aos-delay={i * 50}>
+                  <svg class="h-5 w-5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="glass-strong rounded-2xl p-6 sm:p-8" data-aos="fade-up">
+            <h2 class="text-2xl font-bold sm:text-3xl">Cómo mejorar tu precio</h2>
+            <ul class="mt-4 space-y-3">
+              {tips.map((tip, i) => (
+                <li class="flex items-start gap-3 text-white/80" data-aos="fade-up" data-aos-delay={i * 50}>
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/20 text-sm font-bold text-accent">{i + 1}</span>
+                  {tip}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <PriceTable filterSlug="perfil-aluminio" />
+          <a
+            href="/vender?material=perfil-aluminio"
+            class="mt-6 flex w-full items-center justify-center gap-3 rounded-2xl bg-brand px-6 py-4 text-lg font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]"
+            data-aos="fade-up"
+          >
+            Vender perfil de aluminio
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-30" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 bg-[#0a0a0f]/95"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h2 class="mb-10 text-3xl font-extrabold tracking-tight sm:text-4xl" data-aos="fade-up">Preguntas frecuentes</h2>
+      <div class="space-y-4">
+        {faqSchema.mainEntity.map((item, i) => (
+          <details class="group glass-strong rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay={i * 50}>
+            <summary class="flex cursor-pointer items-center justify-between p-6 text-left font-semibold text-white transition-colors hover:bg-white/5">
+              {item.name}
+              <svg class="h-5 w-5 shrink-0 text-white/50 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="border-t border-white/10 p-6 pt-0 text-white/70">{item.acceptedAnswer.text}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</PageLayout>

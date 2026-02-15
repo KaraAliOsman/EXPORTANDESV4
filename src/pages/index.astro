@@ -1,0 +1,422 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import PriceTable from '@/components/PriceTable.astro';
+
+const heroVariants = {
+  headlines: [
+    'Vendemos tu chatarra al mejor precio.',
+    'Tu chatarra vale más de lo que crees.',
+    'Compramos cobre y aluminio — precio líder.',
+    'El mejor precio por tu chatarra en Chile.',
+    'Chatarra de cobre y aluminio → dinero hoy.',
+    'Convierte tu chatarra en dinero real.',
+  ],
+  ctas: [
+    'Vender ahora',
+    'Cotizar gratis',
+    'Quiero vender',
+    'Obtener precio',
+    'Vender mi chatarra',
+    'Solicitar cotización',
+  ],
+  subtitles: [
+    'Especialistas en perfil de aluminio y cobre — Biobío y todo Chile.',
+    'Retiro, inspección y pago inmediato en Concepción y alrededores.',
+    'Los mejores precios del mercado chileno. Pago al instante.',
+    'Más de 5 años comprando metales reciclados en la Región del Biobío.',
+    'Operamos con estándares internacionales. Tu chatarra merece mejor precio.',
+    'Sin intermediarios. Del galpón a la exportación directa.',
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuánto pagan por el kilo de cobre?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'El precio del cobre varía según su pureza. Cable limpio desde $7.200 CLP/kg. Contáctanos para cotización exacta.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dónde retiran chatarra en Concepción?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Retiramos en toda la Región del Biobío: Concepción, Talcahuano, Chillán, Los Ángeles, Coronel y más.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo funciona el proceso de venta?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Simple: cotiza por WhatsApp, coordinamos retiro, inspeccionamos el material y te pagamos al instante.',
+      },
+    },
+  ],
+};
+---
+
+<PageLayout
+  title="Exportandes — Compra de Chatarra de Cobre y Aluminio en Chile"
+  description="Vendé tu chatarra de cobre, aluminio, latón y acero al mejor precio en Concepción y todo Chile. Retiro, inspección y pago inmediato. WhatsApp: +56 9 3330 1114."
+  schema={[faqSchema]}
+>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 1. HERO CINEMÁTICO                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative flex min-h-screen items-center overflow-hidden">
+    <!-- BG Image -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1920&q=80"
+        alt="Reciclaje de cobre y aluminio en Concepción"
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/50 to-[#0a0a0f]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/70 to-transparent"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-32 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <!-- Badge -->
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full glass px-4 py-2" data-aos="fade-up">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-accent"></span>
+          <span class="text-sm font-medium text-white/70">Comprando chatarra en Biobío</span>
+        </div>
+
+        <!-- H1 -->
+        <h1 class="text-5xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-6xl lg:text-7xl" data-aos="fade-up" data-aos-delay="100">
+          Vendemos tu chatarra<br />
+          <span class="bg-gradient-to-r from-brand to-blue-400 bg-clip-text text-transparent">al mejor precio.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/60 sm:text-xl" data-aos="fade-up" data-aos-delay="200">
+          Especialistas en perfil de aluminio y cobre — Biobío y todo Chile.
+        </p>
+
+        <!-- CTAs -->
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row" data-aos="fade-up" data-aos-delay="300">
+          <a
+            href="/vender"
+            class="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand px-8 py-4 text-lg font-bold text-white shadow-2xl shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02] active:scale-[0.98]"
+            onclick="trackEvent('click_vender', {source: 'hero'})"
+          >
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a
+            href="#precios"
+            class="inline-flex items-center justify-center gap-2 rounded-2xl glass px-8 py-4 text-lg font-semibold text-white transition-all hover:bg-white/15"
+          >
+            Ver precios
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="mt-14 flex items-center gap-8 border-t border-white/10 pt-8" data-aos="fade-up" data-aos-delay="400">
+          <div>
+            <p class="text-3xl font-bold text-white">+500</p>
+            <p class="text-sm text-white/40">Clientes activos</p>
+          </div>
+          <div class="h-10 w-px bg-white/10"></div>
+          <div>
+            <p class="text-3xl font-bold text-white">24h</p>
+            <p class="text-sm text-white/40">Tiempo de respuesta</p>
+          </div>
+          <div class="h-10 w-px bg-white/10"></div>
+          <div>
+            <p class="text-3xl font-bold text-accent">Biobío</p>
+            <p class="text-sm text-white/40">Cobertura regional</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="h-6 w-6 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 2. PRECIOS EN VIVO (Glass Market)           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="precios" class="relative overflow-hidden py-24 sm:py-32">
+    <!-- BG -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60"
+        alt="Cobre brillante primer plano para cotización de precios"
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <!-- Left content -->
+        <div>
+          <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-accent" data-aos="fade-up">Precios del mercado</p>
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl" data-aos="fade-up" data-aos-delay="100">
+            Tabla de precios<br />
+            <span class="text-white/50">referencia.</span>
+          </h2>
+          <p class="mt-4 max-w-md text-base leading-relaxed text-white/50" data-aos="fade-up" data-aos-delay="200">
+            Precios sujetos a variación del mercado internacional. Contáctanos para cotización exacta según volumen y calidad del material.
+          </p>
+          <a
+            href="/tarifas"
+            class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-blue-400"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            Ver todos los materiales
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Right price table -->
+        <PriceTable />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 3. POR QUÉ VENDER CON NOSOTROS            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <!-- BG -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=60"
+        alt="Galpón industrial de reciclaje de metales"
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0f] via-[#0a0a0f]/80 to-[#0a0a0f]"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-16 max-w-2xl">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-brand" data-aos="fade-up">¿Por qué Exportandes?</p>
+        <h2 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl" data-aos="fade-up" data-aos-delay="100">
+          Vender chatarra<br />
+          <span class="text-white/50">nunca fue tan fácil.</span>
+        </h2>
+      </div>
+
+      <!-- Asymmetric grid -->
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Card 1 -->
+        <div class="glass-strong rounded-2xl p-6 transition-all hover:bg-white/15 sm:col-span-2 lg:col-span-2 lg:row-span-2" data-aos="fade-up">
+          <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/20">
+            <svg class="h-7 w-7 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold">Precio líder</h3>
+          <p class="mt-3 text-base leading-relaxed text-white/60">
+            Pagamos los mejores precios del mercado chileno gracias a nuestras conexiones directas con fundiciones internacionales. Sin intermediarios, más valor para ti.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-strong rounded-2xl p-6 transition-all hover:bg-white/15" data-aos="fade-up" data-aos-delay="100">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/20">
+            <svg class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold">Logística rápida</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">
+            Retiro en 24-48 horas en toda la Región del Biobío.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-strong rounded-2xl p-6 transition-all hover:bg-white/15" data-aos="fade-up" data-aos-delay="200">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-green-500/20">
+            <svg class="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold">Pago inmediato</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">
+            Transferencia al momento de la inspección. Sin esperas.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass-strong rounded-2xl p-6 transition-all hover:bg-white/15 lg:col-span-2" data-aos="fade-up" data-aos-delay="300">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/20">
+            <svg class="h-6 w-6 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold">Sede en Concepción</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">
+            Operamos desde Av. Pedro de Valdivia 733. Presencia local con alcance nacional e internacional.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 4. PROCESO EN 4 PASOS                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <!-- BG -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=1920&q=60"
+        alt="Proceso industrial de reciclaje de metales"
+        class="h-full w-full object-cover opacity-30"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="absolute inset-0 bg-[#0a0a0f]/90"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-16 text-center">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-accent" data-aos="fade-up">Proceso simple</p>
+        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl" data-aos="fade-up" data-aos-delay="100">
+          4 pasos para vender
+        </h2>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { step: '01', title: 'Cotiza', desc: 'Envíanos fotos de tu material por WhatsApp y recibe una cotización en minutos.', icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z' },
+          { step: '02', title: 'Retiro', desc: 'Coordinamos el retiro en tu ubicación. Camiones propios en Biobío.', icon: 'M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0' },
+          { step: '03', title: 'Inspección', desc: 'Pesamos y verificamos la calidad en nuestra planta con balanzas certificadas.', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4' },
+          { step: '04', title: 'Pago', desc: 'Transferencia inmediata a tu cuenta. Sin letras chicas, sin esperas.', icon: 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z' },
+        ].map((item, i) => (
+          <div class="group relative" data-aos="fade-up" data-aos-delay={i * 100}>
+            <div class="glass-strong rounded-2xl p-6 transition-all hover:bg-white/15">
+              <div class="mb-4 flex items-center gap-3">
+                <span class="text-4xl font-black text-brand/30">{item.step}</span>
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10">
+                  <svg class="h-5 w-5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="text-xl font-bold">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/60">{item.desc}</p>
+            </div>
+            {i < 3 && (
+              <div class="hidden lg:block absolute -right-4 top-1/2 z-20 -translate-y-1/2 text-white/20">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center" data-aos="fade-up">
+        <a
+          href="/como-funciona"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-blue-400"
+        >
+          Conocer más del proceso
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 5. TRUST BAR + CTA FINAL                   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?w=1920&q=60"
+        alt="Operaciones industriales de exportación de metales"
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Trust info -->
+      <div class="glass-strong mx-auto max-w-4xl rounded-3xl p-8 sm:p-12" data-aos="fade-up">
+        <div class="grid gap-8 sm:grid-cols-3">
+          <div class="text-center">
+            <svg class="mx-auto mb-3 h-8 w-8 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <p class="text-lg font-bold">Sede Central</p>
+            <p class="mt-1 text-sm text-white/60">Av. Pedro de Valdivia 733<br />Concepción, Chile</p>
+          </div>
+          <div class="text-center">
+            <svg class="mx-auto mb-3 h-8 w-8 text-accent" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            <p class="text-lg font-bold">WhatsApp</p>
+            <a href="https://wa.me/56933301114" class="mt-1 text-sm text-white/60 transition-colors hover:text-white" onclick="trackEvent('phone_click', {source: 'trust_bar'})">
+              +56 9 3330 1114
+            </a>
+          </div>
+          <div class="text-center">
+            <svg class="mx-auto mb-3 h-8 w-8 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p class="text-lg font-bold">Partners</p>
+            <p class="mt-1 text-sm text-white/60">Aluwe (NL) · İNGOTSAN</p>
+          </div>
+        </div>
+
+        <div class="mt-10 text-center">
+          <a
+            href="/vender"
+            class="inline-flex items-center gap-2 rounded-2xl bg-brand px-10 py-4 text-lg font-bold text-white shadow-2xl shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40"
+            onclick="trackEvent('click_vender', {source: 'trust_bar'})"
+          >
+            Vender mi chatarra ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A/B Variants (hidden, for future testing) -->
+  <template id="ab-variants" data-variants={JSON.stringify(heroVariants)}></template>
+
+</PageLayout>

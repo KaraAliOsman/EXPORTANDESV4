@@ -1,0 +1,66 @@
+[
+  {
+    "id": "al-perf-limpio",
+    "name": "Perfil de aluminio (limpio)",
+    "price": 1900,
+    "unit": "CLP/kg",
+    "icon": "aluminum",
+    "slug": "perfil-aluminio"
+  },
+  {
+    "id": "al-perf-sucio",
+    "name": "Perfil de aluminio (sucio)",
+    "price": 1500,
+    "unit": "CLP/kg",
+    "icon": "aluminum",
+    "slug": "perfil-aluminio"
+  },
+  {
+    "id": "cobre-cable",
+    "name": "Cobre (cable limpio)",
+    "price": 7200,
+    "unit": "CLP/kg",
+    "icon": "copper",
+    "slug": "cobre"
+  },
+  {
+    "id": "cobre-mixto",
+    "name": "Cobre (mixto/contaminado)",
+    "price": 5800,
+    "unit": "CLP/kg",
+    "icon": "copper",
+    "slug": "cobre"
+  },
+  {
+    "id": "laton",
+    "name": "Latón",
+    "price": 3100,
+    "unit": "CLP/kg",
+    "icon": "brass",
+    "slug": "laton"
+  },
+  {
+    "id": "acero",
+    "name": "Acero / Fierro",
+    "price": 180,
+    "unit": "CLP/kg",
+    "icon": "steel",
+    "slug": "acero"
+  },
+  {
+    "id": "bronce",
+    "name": "Bronce",
+    "price": 4500,
+    "unit": "CLP/kg",
+    "icon": "bronze",
+    "slug": "laton"
+  },
+  {
+    "id": "radiadores",
+    "name": "Radiadores de cobre",
+    "price": 4800,
+    "unit": "CLP/kg",
+    "icon": "copper",
+    "slug": "cobre"
+  }
+]

@@ -1,0 +1,100 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Latón vs Bronce — Diferencias y Precios';
+const slug = 'laton-vs-bronce-diferencias';
+const datePublished = '2025-04-25';
+const description = 'Diferencias entre latón y bronce, cómo identificarlos y precios de referencia en el mercado chileno.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=1920&q=80" alt="Latón y bronce" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          Latón y bronce son aleaciones de cobre que se confunden con frecuencia. Ambos tienen buen valor en el mercado del reciclaje, pero se cotizan de forma distinta. Saber diferenciarlos te ayuda a clasificar correctamente tu chatarra y obtener el precio que corresponde a cada material.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">¿Qué es el latón?</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El latón es una aleación de cobre y zinc. Su color es amarillo dorado, brillante cuando está nuevo y opaco cuando está oxidado. Es resistente a la corrosión y se usa en grifería, cerraduras, conectores eléctricos, instrumentos musicales y piezas de fontanería. No es magnético. El contenido de cobre suele oscilar entre 55% y 95%.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">¿Qué es el bronce?</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El bronce es una aleación de cobre con estaño (y a veces otros metales como aluminio o fósforo). Su color es más rojizo o marrón que el latón. Se usa en campanas, hélices de barco, cojinetes, esculturas y piezas de maquinaria pesada. También es no magnético. El bronce suele tener un tono más oscuro y a veces un aspecto más “aceitoso” que el latón.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Cómo distinguirlos</h2>
+        <ul class="mt-4 space-y-2 text-white/80" data-aos="fade-up">
+          <li><strong class="text-white">Color:</strong> Latón = amarillo dorado. Bronce = rojizo o marrón.</li>
+          <li><strong class="text-white">Uso típico:</strong> Latón en grifería y conexiones. Bronce en piezas industriales y fundiciones.</li>
+          <li><strong class="text-white">Sonido:</strong> El bronce suena más grave (campanas). El latón suena más agudo.</li>
+          <li><strong class="text-white">Peso:</strong> El bronce suele ser más denso que el latón.</li>
+        </ul>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">Precios</h3>
+          <p class="mt-2 text-white/80">Ambos cotizan en el rango de metales no ferrosos de medio-alto valor. La cotización exacta depende del tipo específico de aleación y pureza. Sepáralos del cobre y del aluminio para obtener cotizaciones precisas.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Preparación para vender</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Si puedes, separa latón y bronce en contenedores distintos. Retira tornillos de acero, gomas y plásticos. Si no estás seguro de la diferencia, puedes llevarlos mezclados y el comprador los clasificará, aunque separarlos suele resultar en una cotización más favorable. En Exportandes compramos ambos y te orientamos en la clasificación.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">Vende latón y bronce</h3>
+          <p class="mt-2 text-white/80">Compramos ambos metales. Envía fotos para cotización personalizada.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

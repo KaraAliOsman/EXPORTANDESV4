@@ -1,0 +1,193 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog' },
+];
+
+const posts = [
+  {
+    slug: 'como-preparar-aluminio-para-vender',
+    title: 'Cómo Preparar Aluminio para Vender al Mejor Precio',
+    date: '2025-11-15',
+    excerpt: 'Guía práctica para limpiar, clasificar y preparar aluminio reciclable antes de venderlo. Consejos para maximizar tu cotización.',
+    image: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=800&q=80',
+  },
+  {
+    slug: 'precio-del-cobre-en-chile',
+    title: 'Precio del Cobre en Chile 2026 — Guía Actualizada',
+    date: '2026-01-20',
+    excerpt: 'Precios actuales del cobre, factores que influyen y cómo obtener la mejor cotización en el mercado chileno.',
+    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=800&q=80',
+  },
+  {
+    slug: 'como-aumentar-valor-chatarra',
+    title: 'Cómo Aumentar el Valor de tu Chatarra',
+    date: '2025-10-08',
+    excerpt: 'Consejos prácticos para maximizar el valor de tu chatarra de metales antes de venderla.',
+    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80',
+  },
+  {
+    slug: 'diferencias-cobre-limpio-contaminado',
+    title: 'Diferencias entre Cobre Limpio y Contaminado',
+    date: '2025-09-22',
+    excerpt: 'Entiende la diferencia entre cobre limpio y contaminado y cómo afecta el precio final.',
+    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=800&q=80',
+  },
+  {
+    slug: 'normativa-exportacion-metales-chile',
+    title: 'Normativa para Exportación de Metales en Chile',
+    date: '2025-12-03',
+    excerpt: 'Requisitos legales y normativos para exportar metales reciclados desde Chile.',
+    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80',
+  },
+  {
+    slug: 'tipos-de-aluminio-reciclable',
+    title: 'Tipos de Aluminio Reciclable — Guía Completa',
+    date: '2025-08-14',
+    excerpt: 'Tipos de aluminio que puedes reciclar: perfil, extrusiones, latas, cable y más.',
+    image: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=800&q=80',
+  },
+  {
+    slug: 'ventajas-reciclar-cobre',
+    title: 'Ventajas de Reciclar Cobre — Impacto Ambiental y Económico',
+    date: '2025-07-29',
+    excerpt: 'Beneficios ambientales y económicos de reciclar cobre en Chile.',
+    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=800&q=80',
+  },
+  {
+    slug: 'como-identificar-metales-chatarra',
+    title: 'Cómo Identificar Metales en tu Chatarra',
+    date: '2025-06-18',
+    excerpt: 'Aprende a distinguir cobre, aluminio, latón, bronce y acero en tu chatarra.',
+    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80',
+  },
+  {
+    slug: 'mercado-metales-reciclados-2026',
+    title: 'Mercado de Metales Reciclados en 2026 — Tendencias',
+    date: '2026-02-05',
+    excerpt: 'Tendencias y perspectivas del mercado de metales reciclados para 2026.',
+    image: 'https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?w=800&q=80',
+  },
+  {
+    slug: 'que-hacer-con-cables-electricos-viejos',
+    title: '¿Qué Hacer con Cables Eléctricos Viejos?',
+    date: '2025-05-12',
+    excerpt: 'Cómo reciclar cables eléctricos viejos y obtener dinero por el cobre.',
+    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=800&q=80',
+  },
+  {
+    slug: 'laton-vs-bronce-diferencias',
+    title: 'Latón vs Bronce — Diferencias y Precios',
+    date: '2025-04-25',
+    excerpt: 'Diferencias entre latón y bronce, cómo identificarlos y precios de referencia.',
+    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80',
+  },
+  {
+    slug: 'guia-vender-chatarra-primera-vez',
+    title: 'Guía para Vender Chatarra por Primera Vez',
+    date: '2025-03-10',
+    excerpt: 'Todo lo que necesitas saber si es tu primera vez vendiendo chatarra en Chile.',
+    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80',
+  },
+];
+
+const formatDate = (dateStr: string) => {
+  return new Date(dateStr).toLocaleDateString('es-CL', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+};
+---
+
+<PageLayout
+  title="Blog — Exportandes | Reciclaje de Metales"
+  description="Artículos sobre reciclaje de metales, precios del cobre y aluminio, cómo vender chatarra y más. Consejos de Exportandes."
+  canonical="/blog"
+>
+
+  <!-- Hero -->
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?w=1920&q=80"
+        alt="Blog Exportandes — Reciclaje de metales"
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">
+        Blog
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-white/70 sm:text-xl" data-aos="fade-up" data-aos-delay="100">
+        Consejos, guías y noticias sobre reciclaje de metales en Chile.
+      </p>
+    </div>
+  </section>
+
+  <!-- Grid de posts -->
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post, i) => (
+          <article class="group" data-aos="fade-up" data-aos-delay={i % 3 * 50}>
+            <a href={`/blog/${post.slug}`} class="block h-full">
+              <div class="glass-strong flex h-full flex-col overflow-hidden rounded-2xl transition-all hover:bg-white/15">
+                <div class="aspect-video overflow-hidden">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <time datetime={post.date} class="text-sm text-white/50">
+                    {formatDate(post.date)}
+                  </time>
+                  <h2 class="mt-2 text-xl font-bold text-white transition-colors group-hover:text-brand">
+                    {post.title}
+                  </h2>
+                  <p class="mt-3 flex-1 text-sm leading-relaxed text-white/70 line-clamp-3">
+                    {post.excerpt}
+                  </p>
+                  <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors group-hover:gap-3">
+                    Leer más
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</PageLayout>

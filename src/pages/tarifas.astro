@@ -1,0 +1,219 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import PriceTable from '@/components/PriceTable.astro';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Tarifas' },
+];
+
+const materialCards = [
+  {
+    slug: 'perfil-aluminio',
+    name: 'Perfil de Aluminio',
+    image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=800&q=80',
+    alt: 'Perfiles de aluminio para venta',
+    description: 'Perfiles de ventana, puertas y marcos industriales.',
+  },
+  {
+    slug: 'cobre',
+    name: 'Cobre',
+    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=800&q=80',
+    alt: 'Chatarra de cobre para reciclaje',
+    description: 'Cables, tuberías, radiadores y cobre rojo.',
+  },
+  {
+    slug: 'laton',
+    name: 'Latón',
+    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80',
+    alt: 'Latón y bronce para venta',
+    description: 'Llaves, grifería, válvulas y casquillos.',
+  },
+  {
+    slug: 'acero',
+    name: 'Acero',
+    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80',
+    alt: 'Acero y fierro de construcción',
+    description: 'Estructuras, vigas, fierro y latas.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cómo se cotizan los precios de la chatarra?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Los precios mostrados son referencia por kg según pureza y tipo de material. La cotización final depende del volumen, calidad y condiciones del material. Contáctanos por WhatsApp para una cotización personalizada.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué materiales compran?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Compramos cobre (cable, tuberías, radiadores), perfil de aluminio, latón, bronce y acero/fierro. Consulta cada material para ver el detalle de lo que aceptamos.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Los precios están actualizados?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Actualizamos los precios referencia periódicamente según el mercado internacional. Para cantidades grandes o material específico, la cotización definitiva se realiza al momento de la inspección.',
+      },
+    },
+  ],
+};
+---
+
+<PageLayout
+  title="Tarifas y Precios de Chatarra — Cobre, Aluminio, Latón | Exportandes"
+  description="Precios de chatarra por kg: cobre, aluminio, latón, bronce y acero. Tabla actualizada. Cotización personalizada por WhatsApp. Retiro en Biobío y todo Chile."
+  canonical="/tarifas"
+  schema={[faqSchema]}
+>
+
+  <!-- Hero -->
+  <section class="relative flex min-h-[60vh] items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1920&q=80"
+        alt="Chatarra de cobre y metales industriales"
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+
+      <div class="mt-8 max-w-2xl">
+        <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">
+          <span class="text-brand">Tarifas</span> & Materiales
+        </h1>
+        <p class="mt-4 text-lg text-white/70 sm:text-xl" data-aos="fade-up" data-aos-delay="100">
+          Precios referencia por kg. Cotización exacta por WhatsApp.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabla de precios -->
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <PriceTable />
+    </div>
+  </section>
+
+  <!-- Grid de materiales -->
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover opacity-40"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 bg-[#0a0a0f]/90"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="mb-10 text-3xl font-extrabold tracking-tight sm:text-4xl" data-aos="fade-up">
+        Explorar por material
+      </h2>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {materialCards.map((card, i) => (
+          <a
+            href={`/materiales/${card.slug}`}
+            class="group overflow-hidden rounded-2xl glass-strong transition-all hover:bg-white/15"
+            data-aos="fade-up"
+            data-aos-delay={i * 100}
+          >
+            <div class="relative h-44 overflow-hidden">
+              <img
+                src={card.image}
+                alt={card.alt}
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 overlay-gradient"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <h3 class="text-xl font-bold text-white">{card.name}</h3>
+                <p class="mt-1 text-sm text-white/70">{card.description}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-4">
+              <span class="text-sm font-semibold text-brand">Ver precios</span>
+              <svg class="h-5 w-5 text-brand transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover opacity-30"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 bg-[#0a0a0f]/95"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h2 class="mb-10 text-3xl font-extrabold tracking-tight sm:text-4xl" data-aos="fade-up">
+        Preguntas frecuentes
+      </h2>
+
+      <div class="space-y-4">
+        {faqSchema.mainEntity.map((item, i) => (
+          <details class="group glass-strong rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay={i * 50}>
+            <summary class="flex cursor-pointer items-center justify-between p-6 text-left font-semibold text-white transition-colors hover:bg-white/5">
+              {item.name}
+              <svg class="h-5 w-5 shrink-0 text-white/50 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="border-t border-white/10 p-6 pt-0 text-white/70">
+              {item.acceptedAnswer.text}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</PageLayout>

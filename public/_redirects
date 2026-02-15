@@ -1,0 +1,13 @@
+# Redirect www to non-www
+https://www.exportandes.cl/* https://exportandes.cl/:splat 301
+
+# Material short URLs
+/aluminio /materiales/perfil-aluminio 301
+/cobre /materiales/cobre 301
+/laton /materiales/laton 301
+/acero /materiales/acero 301
+
+# Zona short URLs
+/concepcion /zonas/vender-chatarra-concepcion 301
+/talcahuano /zonas/vender-chatarra-talcahuano 301
+/chillan /zonas/vender-chatarra-chillan 301

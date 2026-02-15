@@ -1,0 +1,95 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Precio del Cobre en Chile 2026 — Guía Actualizada';
+const slug = 'precio-del-cobre-en-chile';
+const datePublished = '2026-01-20';
+const description = 'Precios actuales del cobre en Chile, factores que influyen en la cotización y cómo obtener el mejor precio por tu chatarra.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1920&q=80" alt="Cobre para reciclaje" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          El precio del cobre en Chile depende de varios factores: el mercado internacional (LME), la pureza del material, la cantidad que vendes y el comprador con el que trabajas. Chile es el principal productor mundial de cobre, lo que nos pone en una posición privilegiada para acceder a buenos precios tanto en el mercado nacional como en la exportación.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Factores que influyen en el precio</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          La Bolsa de Metales de Londres (LME) fija el precio base del cobre a nivel global. En Chile, los precios se expresan en pesos por kilogramo y varían según el tipo de material. El cable pelado o cobre limpio cotiza mejor que el cobre mixto o con aislamiento, porque requiere menos proceso en la fundición.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Cómo obtener el mejor precio</h2>
+        <ul class="mt-4 space-y-2 text-white/80" data-aos="fade-up">
+          <li><strong class="text-white">Separa por pureza:</strong> cable limpio, mixto y contaminado tienen precios distintos.</li>
+          <li><strong class="text-white">Pelar cables cuando sea posible:</strong> el cobre pelado cotiza significativamente más.</li>
+          <li><strong class="text-white">Evita mezclar:</strong> no juntes cobre con aluminio, plástico o otros metales.</li>
+          <li><strong class="text-white">Acumula volumen:</strong> mayores cantidades suelen recibir mejores cotizaciones.</li>
+        </ul>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">Cotización en Exportandes</h3>
+          <p class="mt-2 text-white/80">Ofrecemos cotización personalizada en menos de 2 horas hábiles. Envía fotos de tu material por WhatsApp y te damos un precio exacto según pureza y cantidad.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Variación en el tiempo</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Los precios del cobre cambian día a día según la oferta y demanda internacional, la situación económica global y factores geopolíticos. Por eso es importante cotizar en el momento en que decides vender, no fiarte de precios que hayas visto hace semanas. En Exportandes actualizamos nuestras tarifas constantemente para reflejar el mercado.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">¿Tienes cobre para vender?</h3>
+          <p class="mt-2 text-white/80">Cotización rápida. Retiro en Biobío y pago inmediato.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

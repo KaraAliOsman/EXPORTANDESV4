@@ -1,0 +1,267 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Nosotros' },
+];
+
+const values = [
+  {
+    title: 'Transparencia',
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+    desc: 'Operamos con total claridad en precios y procesos. Cotizaciones sin letras chicas ni sorpresas.',
+  },
+  {
+    title: 'Compromiso',
+    icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+    desc: 'Comprometidos con cada cliente y cada tonelada. Tu material y tu tiempo merecen el mejor servicio.',
+  },
+  {
+    title: 'Calidad Internacional',
+    icon: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+    desc: 'Estándares globales en inspección, clasificación y exportación. Conectados con los mejores mercados.',
+  },
+  {
+    title: 'Sustentabilidad',
+    icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+    desc: 'El reciclaje de metales reduce la extracción minera. Cada kilo vendido contribuye a una economía circular.',
+  },
+];
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': 'https://exportandes.cl/#organization',
+  name: 'Exportandes',
+  description: 'Exportandes es un trader de metales en Concepción, Chile. Puente entre el reciclaje de metales chileno y los mercados internacionales. Socios: Aluwe (Países Bajos) y İNGOTSAN.',
+  url: 'https://exportandes.cl',
+  telephone: '+56933301114',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Av. Pedro de Valdivia 733',
+    addressLocality: 'Concepción',
+    addressRegion: 'Biobío',
+    postalCode: '4030000',
+    addressCountry: 'CL',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -36.827,
+    longitude: -73.0503,
+  },
+  openingHours: 'Mo-Fr 08:00-18:00',
+  sameAs: [],
+};
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: '[NOMBRE CEO]',
+  jobTitle: 'Director Ejecutivo',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Exportandes',
+    url: 'https://exportandes.cl',
+  },
+};
+---
+
+<PageLayout
+  title="Sobre Nosotros — Exportandes, Trader de Metales en Chile"
+  description="Conoce a Exportandes: trader de metales en Concepción, Biobío. Puente entre el reciclaje chileno y mercados internacionales. Socios: Aluwe (Países Bajos) e İNGOTSAN. Transparencia, compromiso y calidad."
+  canonical="/nosotros"
+  schema={[localBusinessSchema, personSchema]}
+>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HERO CINEMÁTICO                            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative flex min-h-[60vh] items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=80"
+        alt="Instalaciones industriales de reciclaje de metales"
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/60 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+
+      <div class="mt-8 max-w-3xl">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-accent" data-aos="fade-up">
+          Nuestra historia
+        </p>
+        <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up" data-aos-delay="100">
+          Sobre
+          <span class="bg-gradient-to-r from-brand to-blue-400 bg-clip-text text-transparent"> nosotros</span>
+        </h1>
+        <p class="mt-4 text-lg text-white/70 sm:text-xl" data-aos="fade-up" data-aos-delay="200">
+          Trader de metales con sede en Concepción, conectando el reciclaje chileno con los mercados internacionales.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HISTORIA CORPORATIVA                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1920&q=60"
+        alt="Metales reciclados cobre y aluminio"
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div data-aos="fade-up">
+          <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-brand">Historia</p>
+          <h2 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            Puente entre Chile y el mundo
+          </h2>
+        </div>
+        <div class="glass-strong rounded-2xl p-6 sm:p-8" data-aos="fade-up" data-aos-delay="100">
+          <p class="leading-relaxed text-white/80 sm:text-lg">
+            Exportandes nació en Concepción, Región del Biobío, con una misión clara: <strong class="text-white">conectar el reciclaje de metales chileno con los mercados internacionales</strong>. Operamos como trader especializado en cobre, aluminio, latón y acero, ofreciendo a proveedores locales acceso directo a fundiciones y compradores en Europa y otras regiones.
+          </p>
+          <p class="mt-4 leading-relaxed text-white/80 sm:text-lg">
+            Trabajamos en estrecha colaboración con <strong class="text-accent">Aluwe</strong> (Países Bajos) e <strong class="text-accent">İNGOTSAN</strong>, socios estratégicos que garantizan estándares de calidad y trazabilidad en toda la cadena. Cada tonelada que exportamos contribuye a una economía circular y refuerza la posición de Chile como proveedor confiable de metales reciclados.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- VALORES                                   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?w=1920&q=60"
+        alt="Operaciones de exportación de metales"
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-16 text-center">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-accent" data-aos="fade-up">
+          Nuestros valores
+        </p>
+        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl" data-aos="fade-up" data-aos-delay="100">
+          Lo que nos define
+        </h2>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((item, i) => (
+          <div class="glass-strong rounded-2xl p-6 transition-all hover:bg-white/15" data-aos="fade-up" data-aos-delay={i * 50}>
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/20">
+              <svg class="h-6 w-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/60">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- EQUIPO (placeholder)                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-brand" data-aos="fade-up">
+          Liderazgo
+        </p>
+        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl" data-aos="fade-up" data-aos-delay="100">
+          Nuestro equipo
+        </h2>
+        <div class="glass-strong mt-10 rounded-2xl p-8 sm:p-10" data-aos="fade-up" data-aos-delay="200">
+          <div class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-brand/20">
+            <svg class="h-12 w-12 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold">[NOMBRE CEO]</h3>
+          <p class="mt-1 text-sm text-accent">Director Ejecutivo</p>
+          <p class="mt-4 text-base leading-relaxed text-white/60">
+            Conectando el reciclaje de metales chileno con mercados internacionales.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CTA: CONTACTAR EQUIPO                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section class="relative overflow-hidden py-24 sm:py-32">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="glass-strong rounded-3xl p-8 text-center sm:p-12" data-aos="fade-up">
+        <h2 class="text-2xl font-extrabold sm:text-3xl lg:text-4xl">
+          ¿Quieres conocer más?
+        </h2>
+        <p class="mt-4 text-lg text-white/70">
+          Escríbenos para cotizar, resolver dudas o establecer una relación comercial.
+        </p>
+        <a
+          href="/contacto"
+          class="mt-8 inline-flex items-center gap-2 rounded-2xl bg-brand px-10 py-4 text-lg font-bold text-white shadow-2xl shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02] active:scale-[0.98]"
+        >
+          Contactar equipo
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</PageLayout>

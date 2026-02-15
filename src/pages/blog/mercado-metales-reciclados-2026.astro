@@ -1,0 +1,100 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Mercado de Metales Reciclados en 2026 — Tendencias';
+const slug = 'mercado-metales-reciclados-2026';
+const datePublished = '2026-02-05';
+const description = 'Tendencias y perspectivas del mercado de metales reciclados para 2026. Qué esperar en precios y demanda.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?w=1920&q=80" alt="Mercado de metales" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          El mercado de metales reciclados en 2026 sigue mostrando una demanda sólida impulsada por la transición energética, la construcción y la industria manufacturera. Chile, como principal productor de cobre del mundo, mantiene un rol central tanto en minería como en reciclaje. Te resumimos las tendencias que marcan el año.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Demanda de cobre</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          La electrificación de vehículos, las energías renovables y las redes de transmisión eléctrica requieren grandes cantidades de cobre. El cobre reciclado complementa la oferta minera y reduce la huella de carbono de la industria. Se espera que la demanda global siga creciendo, lo que mantiene los precios en niveles atractivos para quienes venden chatarra.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Aluminio y sostenibilidad</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El aluminio reciclado consume hasta 95% menos energía que el aluminio primario. Con las exigencias ambientales en aumento, las empresas buscan más contenido reciclado en sus productos. Ventanas, perfiles y componentes de automóviles utilizan aluminio reciclado, lo que sostiene un mercado activo para los vendedores.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Factores que influyen en los precios</h2>
+        <ul class="mt-4 space-y-2 text-white/80" data-aos="fade-up">
+          <li><strong class="text-white">Bolsa de Metales de Londres (LME):</strong> referencia global para cobre, aluminio y otros.</li>
+          <li><strong class="text-white">Tipo de cambio:</strong> el dólar afecta los precios en pesos chilenos.</li>
+          <li><strong class="text-white">Estacionalidad:</strong> la construcción y la industria tienen ciclos durante el año.</li>
+          <li><strong class="text-white">Volumen y pureza:</strong> material bien clasificado siempre cotiza mejor.</li>
+        </ul>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">Recomendación 2026</h3>
+          <p class="mt-2 text-white/80">Acumula, clasifica y vende cuando tengas un volumen significativo. Los precios fluctúan, pero el mercado de reciclaje sigue siendo favorable. Cotiza regularmente para conocer el mejor momento de venta.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Perspectiva para Chile</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          La Región del Biobío concentra actividad industrial y de construcción que genera flujos constantes de chatarra. Exportandes conecta a vendedores locales con mercados nacionales e internacionales, ofreciendo precios competitivos y retiro en la zona. Si tienes metales para vender, 2026 es un buen año para hacerlo.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">Cotiza tu material hoy</h3>
+          <p class="mt-2 text-white/80">Precios actualizados. Retiro en Biobío. Pago en 24-48 horas.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

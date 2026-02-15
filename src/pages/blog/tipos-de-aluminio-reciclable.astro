@@ -1,0 +1,102 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Tipos de Aluminio Reciclable — Guía Completa';
+const slug = 'tipos-de-aluminio-reciclable';
+const datePublished = '2025-08-14';
+const description = 'Tipos de aluminio que puedes reciclar: perfil, extrusiones, latas, cable y más. Aprende a clasificar para obtener el mejor precio.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=1920&q=80" alt="Aluminio reciclable" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          No todo el aluminio se paga igual. Conocer los diferentes tipos de aluminio reciclable te ayuda a clasificar correctamente tu material y obtener la mejor cotización. En esta guía te explicamos las categorías más comunes en el mercado chileno.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Perfil de aluminio limpio</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El perfil de aluminio o extrusiones limpias provienen de ventanas, puertas, marcos y estructuras similares. Debe estar libre de plástico, goma, tornillos de acero y pintura. Este es uno de los tipos que mejor cotiza porque va directo a fundición sin necesidad de procesos adicionales.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Aluminio sucio o mixto</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Incluye aluminio con tornillos, plásticos adheridos, pintura o mezclado con otros metales. Se paga menos porque requiere trabajo de separación. Aun así, es reciclable y tiene valor. Lo importante es no mezclarlo con el aluminio limpio para no bajar la cotización del lote completo.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Latas de aluminio</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Las latas de bebidas son aluminio de alta pureza y se reciclan en una categoría aparte. Deben estar aplastadas y sin líquido. Algunos compradores las compran por separado; otros las aceptan dentro del aluminio mixto con un precio diferenciado.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Cable de aluminio</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El cable eléctrico de aluminio puede venderse con o sin aislamiento. Pelado cotiza mejor. El cable con forro plástico se considera aluminio contaminado pero igual tiene valor. Sepáralo del cobre, ya que son metales distintos con precios diferentes.
+        </p>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">Consejo práctico</h3>
+          <p class="mt-2 text-white/80">Crea sacos o contenedores separados para cada tipo. Al llegar a vender, tu material estará ordenado y obtendrás cotizaciones más precisas y favorables por cada categoría.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Radiadores y motores</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Los radiadores de aluminio (automotrices, de aire acondicionado) y motores con piezas de aluminio suelen tener mezcla de cobre y otros metales. Algunos compradores los compran como unidad; otros piden que se separen las piezas. Consulta antes de llevar para saber cómo prepararlos correctamente.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">¿Tienes aluminio para vender?</h3>
+          <p class="mt-2 text-white/80">Compramos todos los tipos. Envía fotos por WhatsApp para cotización personalizada.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

@@ -1,0 +1,136 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const city = 'Concepción';
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Zonas', href: '/zonas' },
+  { label: `Vender Chatarra en ${city}` },
+];
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Exportandes',
+  description: 'Compra de chatarra en Concepción — cobre, aluminio, latón, acero. Retiro a domicilio. Cotización por WhatsApp.',
+  url: 'https://exportandes.cl/zonas/vender-chatarra-concepcion',
+  telephone: '+56933301114',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Av. Pedro de Valdivia 733',
+    addressLocality: 'Concepción',
+    addressRegion: 'Biobío',
+    postalCode: '4030000',
+    addressCountry: 'CL',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: -36.827, longitude: -73.0503 },
+  areaServed: { '@type': 'City', name: 'Concepción' },
+};
+---
+
+<PageLayout
+  title={`Vender Chatarra en ${city} — Exportandes`}
+  description="Compra de chatarra en Concepción: cobre, aluminio, latón, acero. Zona industrial y capital regional. Chatarra de construcción y demolición. Retiro a domicilio. WhatsApp +56 9 3330 1114."
+  canonical="/zonas/vender-chatarra-concepcion"
+  schema={[localBusinessSchema]}
+>
+
+  <section class="relative flex min-h-[65vh] items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&q=80"
+        alt={`Vista urbana de ${city}`}
+        class="h-full w-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+
+      <div class="mt-8 max-w-2xl">
+        <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">
+          Vender Chatarra en <span class="text-brand">{city}</span>
+        </h1>
+        <p class="mt-4 text-lg text-white/70 sm:text-xl" data-aos="fade-up" data-aos-delay="100">
+          Capital regional y zona industrial. Compramos chatarra de construcción, demolición y proyectos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1920&q=60"
+        alt=""
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-3">
+        <div class="lg:col-span-2 space-y-8">
+          <div class="glass-strong rounded-2xl p-6 sm:p-8" data-aos="fade-up">
+            <h2 class="text-2xl font-bold sm:text-3xl">Compra de chatarra en {city}</h2>
+            <p class="mt-4 leading-relaxed text-white/80">
+              Como capital de la Región del Biobío, Concepción concentra gran actividad industrial, comercial y constructiva. En Exportandes compramos la chatarra que generan obras de construcción, demoliciones, renovaciones de edificios y fábricas. Operamos desde el centro penquista y realizamos retiros en toda la comuna y alrededores.
+            </p>
+          </div>
+
+          <div class="glass-strong rounded-2xl p-6 sm:p-8" data-aos="fade-up">
+            <h2 class="text-2xl font-bold sm:text-3xl">Materiales que compramos</h2>
+            <ul class="mt-4 space-y-2">
+              {['Cobre (cable, tuberías, radiadores)', 'Aluminio (perfil, ventanas, latas)', 'Latón y bronce', 'Acero y fierro'].map((item, i) => (
+                <li class="flex items-center gap-3 text-white/80" data-aos="fade-up" data-aos-delay={i * 50}>
+                  <svg class="h-5 w-5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="glass-strong rounded-2xl p-6 sm:p-8" data-aos="fade-up">
+            <h2 class="text-2xl font-bold sm:text-3xl">Cómo funciona el retiro en {city}</h2>
+            <p class="mt-4 leading-relaxed text-white/80">
+              Envía fotos y cantidad por WhatsApp. Te cotizamos en ≤2 horas hábiles. Una vez acordado el precio, coordinamos día y hora para el retiro en tu dirección dentro de Concepción. Trabajamos con camiones apropiados según el volumen. Ideal para constructoras, demoliciones y talleres del sector.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="glass-strong sticky top-28 rounded-2xl p-6 sm:p-8" data-aos="fade-up">
+            <h3 class="text-xl font-bold">¿Listo para vender?</h3>
+            <p class="mt-2 text-sm text-white/60">
+              Cotización rápida y retiro en {city}.
+            </p>
+            <a
+              href="https://wa.me/56933301114?text=Hola%20Exportandes%2C%20quiero%20vender%20chatarra%20en%20Concepci%C3%B3n."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-6 flex w-full items-center justify-center gap-3 rounded-2xl bg-brand px-6 py-4 text-lg font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]"
+            >
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              Vender por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</PageLayout>

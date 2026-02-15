@@ -1,0 +1,97 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Diferencias entre Cobre Limpio y Contaminado';
+const slug = 'diferencias-cobre-limpio-contaminado';
+const datePublished = '2025-09-22';
+const description = 'Entiende la diferencia entre cobre limpio y contaminado y cómo afecta el precio final en el mercado chileno.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ede4f22?w=1920&q=80" alt="Cobre limpio y cable" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          Una de las preguntas más comunes al vender cobre es por qué hay tanta diferencia de precio entre un material y otro. La respuesta está en el nivel de pureza: el cobre limpio cotiza mucho mejor que el contaminado o mixto. Te explicamos las diferencias para que sepas qué esperar según el material que tengas.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">¿Qué es cobre limpio?</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El cobre limpio es cobre puro sin plástico, goma, pintura ni otros metales adheridos. Incluye cable eléctrico pelado, tuberías de cobre sin soldadura de otros metales, y cobre rojo sin contaminación. Este material va directo a fundición con mínimo procesamiento, por eso las fundiciones pagan más y los compradores pueden ofrecerte mejor cotización.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">¿Qué es cobre contaminado o mixto?</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          El cobre mixto incluye cable con aislamiento (plástico o goma), radiadores con soldaduras, componentes electrónicos mezclados o cobre con pintura, barniz o pegamento. Requiere proceso adicional para separar el metal de los contaminantes, lo que encarece el refinado. Por eso el precio por kilo es menor.
+        </p>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">¿Vale la pena pelar cables?</h3>
+          <p class="mt-2 text-white/80">Si tienes tiempo y volumen, pelar el cable eléctrico puede aumentar tu ingreso entre un 20% y 40% por kilo. Si no puedes pelar, igual compramos cable con aislamiento (cobre mixto) a precio de mercado.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Impacto en el precio</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          La diferencia de precio entre cobre limpio y mixto suele ser de varios pesos por kilo. En un lote de 100 kg, puede significar una diferencia de decenas de miles de pesos. Si tienes la posibilidad de separar o preparar el material, vale la pena invertir ese tiempo para maximizar tu retorno.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Cómo clasificar tu material</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Separa el cable pelado del cable con plástico. Las tuberías limpias van en un grupo, los radiadores en otro. Si tienes dudas, envíanos fotos por WhatsApp y te indicamos cómo clasificar tu material para obtener la mejor cotización posible.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">¿Tienes cobre para vender?</h3>
+          <p class="mt-2 text-white/80">Compramos cobre limpio y mixto. Cotización en menos de 2 horas.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

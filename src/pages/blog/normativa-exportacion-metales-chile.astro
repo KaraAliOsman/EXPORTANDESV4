@@ -1,0 +1,99 @@
+---
+import PageLayout from '@/components/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+
+const title = 'Normativa para Exportación de Metales en Chile';
+const slug = 'normativa-exportacion-metales-chile';
+const datePublished = '2025-12-03';
+const description = 'Requisitos legales y normativos para exportar metales reciclados desde Chile. Guía actualizada de documentación y permisos.';
+
+const breadcrumbItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished,
+  author: { '@type': 'Organization', name: 'Exportandes' },
+  description,
+  url: `https://exportandes.cl/blog/${slug}`,
+};
+---
+
+<PageLayout
+  title={`${title} — Exportandes Blog`}
+  description={description}
+  canonical={`/blog/${slug}`}
+  ogImage="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80"
+  schema={[articleSchema]}
+>
+
+  <section class="relative flex min-h-[50vh] items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1920&q=80" alt="Exportación y comercio de metales" class="h-full w-full object-cover" loading="eager" decoding="async" fetchpriority="high" />
+      <div class="absolute inset-0 overlay-dark"></div>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/90 via-[#0a0a0f]/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+      <Breadcrumb items={breadcrumbItems} />
+      <h1 class="mt-8 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">{title}</h1>
+      <p class="mt-4 text-sm text-white/60" data-aos="fade-up" data-aos-delay="100">Por Equipo Exportandes · {new Date(datePublished).toLocaleDateString('es-CL', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=60" alt="" class="h-full w-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+      <div class="absolute inset-0 overlay-dark"></div>
+    </div>
+    <div class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <article class="prose prose-invert max-w-none">
+        <p class="text-white/80 leading-relaxed" data-aos="fade-up">
+          Exportar metales reciclados desde Chile implica cumplir con una serie de requisitos legales y administrativos. Si vendes chatarra o metales a empresas que exportan, es útil entender el marco normativo que regula esta actividad. Te explicamos los puntos clave que debes conocer.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Documentación básica</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Las empresas exportadoras deben estar inscritas en el Registro de Exportadores del Servicio de Impuestos Internos (SII) y contar con la documentación de embarque que acredite el origen y destino de los metales. Para el comprador, esto significa que trabajar con una empresa formal te garantiza trazabilidad y cumplimiento legal.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Normativa ambiental</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Chile regula la exportación de residuos y materiales reciclables a través de la Ley Marco para la Gestión de Residuos. Los metales que se exportan como materia prima secundaria deben cumplir con clasificaciones específicas para no ser considerados residuos peligrosos. El cobre, aluminio y latón reciclados suelen calificar como materiales no peligrosos cuando están correctamente procesados.
+        </p>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Certificaciones y trazabilidad</h2>
+        <ul class="mt-4 space-y-2 text-white/80" data-aos="fade-up">
+          <li><strong class="text-white">Origen del material:</strong> Los compradores deben poder demostrar el origen lícito del metal.</li>
+          <li><strong class="text-white">Declaración de aduanas:</strong> Cada embarque requiere documentación aduanera correcta.</li>
+          <li><strong class="text-white">Contratos de compra:</strong> Los registros de compra constituyen respaldo en caso de auditorías.</li>
+        </ul>
+
+        <div class="glass-strong my-10 rounded-2xl p-6" data-aos="fade-up">
+          <h3 class="text-lg font-bold text-white">¿Qué significa para ti como vendedor?</h3>
+          <p class="mt-2 text-white/80">Si vendes a Exportandes, nosotros nos encargamos de toda la normativa de exportación. Solo necesitas preocuparte de preparar tu material y recibir tu pago. Operamos con total transparencia y cumplimiento legal.</p>
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold text-white" data-aos="fade-up">Convenios internacionales</h2>
+        <p class="mt-4 text-white/80 leading-relaxed" data-aos="fade-up">
+          Chile tiene acuerdos comerciales con múltiples países que facilitan la exportación de metales. El Convenio de Basilea regula el movimiento transfronterizo de residuos, y los metales reciclados destinados a reciclaje suelen estar exentos de restricciones cuando se exportan con la documentación adecuada.
+        </p>
+
+        <div class="glass-strong mt-14 rounded-2xl p-8 text-center" data-aos="fade-up">
+          <h3 class="text-xl font-bold text-white">Vende tus metales con confianza</h3>
+          <p class="mt-2 text-white/80">Exportandes cumple con toda la normativa. Cotización y pago en 24-48 horas.</p>
+          <a href="/vender" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-8 py-4 font-bold text-white shadow-lg shadow-brand/25 transition-all hover:bg-brand-dark hover:shadow-brand/40 hover:scale-[1.02]">
+            Vender ahora
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</PageLayout>

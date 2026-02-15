@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  bgImage: string;
+  bgAlt: string;
+  compact?: boolean;
+}
+
+const { title, subtitle, bgImage, bgAlt, compact = false } = Astro.props;
+---
+
+<section class:list={['relative flex items-end overflow-hidden', compact ? 'min-h-[50vh]' : 'min-h-[60vh]']}>
+  <!-- BG -->
+  <div class="absolute inset-0">
+    <img
+      src={bgImage}
+      alt={bgAlt}
+      class="h-full w-full object-cover"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/60 to-transparent"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 lg:px-8">
+    <!-- Breadcrumb slot -->
+    <slot name="breadcrumb" />
+
+    <h1 class="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl" data-aos="fade-up">
+      {title}
+    </h1>
+    {subtitle && (
+      <p class="mt-4 max-w-2xl text-lg text-white/60 sm:text-xl" data-aos="fade-up" data-aos-delay="100">
+        {subtitle}
+      </p>
+    )}
+    <slot />
+  </div>
+</section>
